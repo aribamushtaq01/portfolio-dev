@@ -2,7 +2,7 @@
 
 import ReactiveSerif from '@/components/ui/ReactiveSerif';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { gsap, ScrollTrigger, SplitText, useGSAP } from '@/lib/gsap';
+import { gsap, SplitText } from '@/lib/gsap';
 import AnimatedButton from '@/components/ui/AnimatedButton';
 import Magnetic from '@/components/ui/Magnetic';
 import { EASE } from '@/lib/motion';

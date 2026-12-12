@@ -1,8 +1,8 @@
 # Portfolio
 
-The personal portfolio of [**Aitezaz Sikandar**](https://github.com/aitezazdev), a full-stack engineer from Pakistan. Built with Next.js 15, React 19, GSAP and Lenis, with a cream paper and warm near-black design accented in vermilion.
+The personal portfolio of [**Zain Saeed Mughal**](https://github.com/zain-saeed-mughal), a full-stack engineer from Pakistan. Built with Next.js 15, React 19, GSAP and Lenis, with a cream paper and warm near-black design accented in vermilion.
 
-**Live site:** [aitezazdev.vercel.app](https://aitezazdev.vercel.app)
+**Live site:** [zainsaeedmughal.dev](https://zainsaeedmughal.dev)
 
 ---
 
@@ -12,7 +12,7 @@ The personal portfolio of [**Aitezaz Sikandar**](https://github.com/aitezazdev),
 - **Smooth scroll and motion:** Lenis scrolling with GSAP ScrollTrigger reveals, pinned sections and a cursor-reactive hero name.
 - **Projects:** a numbered project list on desktop and a stacking card layout on mobile, with a case study page for every project at `/projects/[slug]`.
 - **Contact form:** emails delivered through Resend, with Gmail SMTP as a fallback, plus input validation and rate limiting. In development without credentials, messages are saved to `messages.txt`.
-- **Aitezaz portrait:** the About photo is drawn on canvas as a pixel-art image that builds itself with a vermilion scan line when it scrolls into view. The photo is turned into dots on the server, so the full image is never sent to visitors.
+- **Pixel portrait:** the About photo is drawn on canvas as a pixel-art image that builds itself with a vermilion scan line when it scrolls into view. The photo is turned into dots on the server, so the full image is never sent to visitors.
 - **Self-hosted fonts:** Geist, Geist Mono and Fraunces, with no third-party font requests.
 - **SEO and sharing:** structured metadata, Open Graph image, sitemap, robots file, web manifest and a full set of app icons.
 - **Accessible by default:** keyboard friendly navigation, readable contrast and `prefers-reduced-motion` support.
@@ -54,8 +54,8 @@ The About section shows a pixel-art portrait. The browser never receives a photo
 ### Installation
 
 ```bash
-git clone https://github.com/aitezazdev/Portfolio.git
-cd Portfolio
+git clone https://github.com/aribamushtaq01/portfolio-dev.git
+cd portfolio-dev
 npm install
 cp .env.example .env.local
 npm run dev
