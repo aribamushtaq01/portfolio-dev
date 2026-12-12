@@ -53,8 +53,8 @@ export default function ProjectDetails({ project }: { project: Project }) {
   };
 
   return (
-    <section ref={rootRef} className="min-h-screen bg-surface-base text-white px-4 sm:px-8 md:px-12 lg:px-16 py-8 sm:py-12 md:py-20 relative overflow-x-clip">
-      <div className="max-w-6xl mx-auto">
+    <section ref={rootRef} className="min-h-screen bg-surface-base text-white py-8 sm:py-12 md:py-20 relative overflow-x-clip">
+      <div className="site-section">
         <div className="mb-8 sm:mb-12 md:mb-16">
           <Link
             href="/"

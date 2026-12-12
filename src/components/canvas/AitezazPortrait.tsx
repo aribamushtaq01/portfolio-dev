@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import FlowField from '@/components/canvas/FlowField';
+import { site } from '@/lib/site';
 
 const INK = '#11100E';
 const PAPER = '#F3EEE5';
@@ -27,7 +28,7 @@ interface Props {
 
 export default function AitezazPortrait({
   src = '/portrait/map',
-  label = 'Portrait of Aitezaz Sikandar',
+  label = `Portrait of ${site.name}`,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

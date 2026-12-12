@@ -300,7 +300,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
 
   return (
     <div ref={sectionRef} className="md:hidden bg-cream pb-12">
-      <div className="px-6 pt-16 pb-8">
+      <div className="site-section pt-16 pb-8">
         <AnimatedHeading
           words={[{ t: 'Things' }, { t: "I've" }, { t: 'shipped', serif: true }]}
           className="text-[clamp(3rem,14vw,5rem)] leading-none text-charcoal"
@@ -308,7 +308,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
         />
       </div>
 
-      <div className="flex flex-col gap-6 px-4 pb-6">
+      <div className="site-section flex flex-col gap-6 pb-6">
         {projects.map((project, index) => {
           const featured = true;
           const num = String(index + 1).padStart(2, '0');
@@ -596,7 +596,7 @@ export default function ProjectsPage() {
       onMouseLeave={handleTableMouseLeave}
       className="relative w-full bg-cream text-charcoal overflow-clip"
     >
-      <div className="hidden md:block pt-16 pb-20 md:pt-20 md:pb-24 px-6 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto">
+      <div className="site-section hidden md:block pt-16 pb-20 md:pt-20 md:pb-24">
         <div className="mb-12">
           <AnimatedHeading
             words={[{ t: 'Things' }, { t: "I've" }, { t: 'shipped', serif: true }]}

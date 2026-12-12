@@ -1,37 +1,38 @@
-// Made by Aitezaz Sikandar - https://aitezazdev.vercel.app
-
 export const site = {
-  name: 'Aitezaz Sikandar',
-  firstName: 'Aitezaz',
-  lastName: 'Sikandar',
-  handle: 'aitezazdev',
-  brand: 'aitezaz.dev',
-  email: 'aitezazsikandar@gmail.com',
-  location: 'Pakistan',
+  name: 'Zain Saeed Mughal',
+  firstName: 'Zain',
+  lastName: 'Saeed',
+  heroSubname: 'Mughal',
+  urduName: 'زین سعید',
+  handle: 'zain-saeed-mughal',
+  brand: 'zainsaeed.dev',
+  email: 'zainsaeedmughal4@gmail.com',
+  phone: '+92 346 5444 693',
+  location: 'Islamabad, Pakistan',
   timeZone: 'Asia/Karachi',
   timeZoneLabel: 'PKT',
-  url: 'https://aitezazdev.vercel.app',
-  tagline: 'Full-stack engineer building fast, scalable, and reliable web applications.',
+  url: 'https://zainsaeedmughal.dev',
+  tagline:
+    'Full-stack developer with 1+ year in production - shipping live web and Flutter products end to end at Balitech.',
   roles: [
-    'Full-Stack Engineer',
-    'React & Next.js Engineer',
-    'MERN Stack Developer',
-    'Open to Work Worldwide',
+    'Full Stack Developer @ Balitech',
+    'Flutter Developer',
+    '6+ Live Products Shipped',
+    'Open to Work',
   ],
 } as const;
 
 export type SocialKey = 'github' | 'linkedin' | 'instagram' | 'source';
 
 export const socials: Record<SocialKey, { label: string; href: string }> = {
-  github: { label: 'GitHub', href: 'https://github.com/aitezazdev' },
-  linkedin: { label: 'LinkedIn', href: 'https://linkedin.com/in/aitezaz-sikandar' },
-  instagram: { label: 'Instagram', href: 'https://instagram.com/ur_zaz' },
-  source: { label: 'Source Code', href: 'https://github.com/aitezazdev/Portfolio' },
+  github: { label: 'GitHub', href: 'https://github.com/zain-saeed-mughal' },
+  linkedin: { label: 'LinkedIn', href: 'https://linkedin.com/in/zain-saeed-mughal' },
+  instagram: { label: 'Instagram', href: 'https://linkedin.com/in/zain-saeed-mughal' },
+  source: { label: 'Source Code', href: 'https://github.com/zain-saeed-mughal' },
 };
 
 export const socialList: Array<{ label: string; href: string }> = [
   socials.linkedin,
-  socials.instagram,
   socials.github,
   socials.source,
 ];

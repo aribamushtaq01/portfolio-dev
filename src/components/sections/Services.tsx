@@ -34,43 +34,43 @@ const Services = () => {
     { t: 'work', serif: true },
   ];
   const descriptionText =
-    "I can take a project from an empty folder to a live website, and look after the frontend, the backend, the database and the deployment along the way.";
+    'I take products from requirements and Figma mockups through code, databases, and production VMs - usually on my own, often across web and mobile in the same week.';
 
   const services = [
     {
       id: '01',
-      title: 'Full Stack Development',
-      aside: 'From an empty folder to a live site.',
+      title: 'Full Stack Web Development',
+      aside: 'From brief to live URL.',
       description:
-        'I build the whole application myself. React or Next.js for what people see, Node and Express for the logic behind it, and MongoDB to hold the data. Logins and APIs are part of the job too.',
+        'I build complete web platforms with React and Next.js on the front, Node.js and Express behind the API, and MongoDB or Supabase for data. E-commerce, dashboards, VoIP marketing sites, and internal tools are all in my wheelhouse.',
       items: [
-        'MERN apps, start to finish',
-        'REST APIs and real-time with Socket.io',
-        'Login with JWT, refresh tokens and role-based access',
+        'React, Next.js, TypeScript, and Node/Express APIs',
+        'MongoDB & Supabase data modeling and integrations',
+        'Production VM deployment and Git-based releases',
       ],
     },
     {
       id: '02',
-      title: 'Frontend Engineering',
-      aside: 'Quick, and kind to small screens.',
+      title: 'Flutter & Mobile Apps',
+      aside: 'Android, iOS, one codebase.',
       description:
-        'I make pages that feel quick and still work well on a small phone. I also think about the moments people forget, like an empty list, a slow connection, or someone using only a keyboard.',
+        'I ship cross-platform Flutter apps with clean UI, BLoC or Provider state management, Firebase backends, and REST integrations - whether it is a quiz tool for agents or a multi-role internal approval system.',
       items: [
-        'React, Next.js, Tailwind and GSAP',
-        'Optimistic updates, so clicks feel instant',
-        'Figma designs turned into working code',
+        'Flutter & Dart with BLoC / Provider',
+        'Firebase Auth, Firestore, and push notifications',
+        'REST API integration and polished mobile UX',
       ],
     },
     {
       id: '03',
-      title: 'Reliability & Performance',
-      aside: 'Built to keep going when something fails.',
+      title: 'UI/UX & Visual Design',
+      aside: 'Screens that match the brand.',
       description:
-        "I care about apps staying up. If a service fails, there should be a backup plan. I add caching where it helps and set up deployment so it runs without me watching it.",
+        'I prototype flows in Figma and Canva before code, and I have design intern experience with Photoshop and Illustrator for social and marketing assets. Good layout and typography carry through from mockup to production.',
       items: [
-        'Fallbacks and circuit breakers for flaky services',
-        'SEO and accessibility checks',
-        'Docker, GitHub Actions, Vercel and AWS EC2',
+        'Figma & Canva UI prototyping',
+        'Responsive layouts with modern CSS',
+        'Brand-aligned graphics and visual systems',
       ],
     },
   ];
@@ -79,9 +79,9 @@ const Services = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="min-h-screen bg-ink text-light pt-20 pb-10 md:pt-32 md:pb-20 px-6 sm:px-8 md:px-12 lg:px-16 overflow-hidden"
+      className="min-h-screen bg-ink text-light pt-20 pb-10 md:pt-32 md:pb-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="site-section">
         <div className="mb-10 md:mb-20">
           <AnimatedHeading
             words={headingWords}

@@ -1,54 +1,56 @@
 import { Metadata } from 'next';
+import { site } from '@/lib/site';
 
 export const siteMetadata: Metadata = {
   title: {
-    default: 'Aitezaz Sikandar | Full Stack Developer',
-    template: '%s | Aitezaz Sikandar',
+    default: `${site.name} | Full Stack & Flutter Developer`,
+    template: `%s | ${site.name}`,
   },
   description:
-    'Aitezaz Sikandar is a full-stack developer from Pakistan. He builds React, Next.js and MERN apps that keep working when a service fails.',
+    'Zain Saeed is a full-stack and Flutter developer in Islamabad with 1+ year of production experience - React, Next.js, Node, and Flutter from design through VM deployment.',
   keywords: [
-    'Aitezaz Sikandar',
-    'Web Developer',
-    'Frontend Developer',
+    'Zain Saeed',
+    'Zain Saeed Mughal',
     'Full Stack Developer',
-    'Next.js',
+    'Flutter Developer',
+    'Mobile App Developer',
     'React',
-    'JavaScript',
-    'MERN Stack',
+    'Next.js',
+    'Node.js',
+    'TypeScript',
+    'Islamabad',
+    'Pakistan',
     'Portfolio',
   ],
   authors: [
     {
-      name: 'Aitezaz Sikandar Khan',
+      name: site.name,
     },
   ],
-  creator: 'Aitezaz Sikandar',
-  metadataBase: new URL('https://aitezazdev.vercel.app'),
+  creator: site.name,
+  metadataBase: new URL(site.url),
   alternates: {
     canonical: './',
   },
   openGraph: {
-    title: 'Aitezaz Sikandar | Full Stack Developer',
-    description:
-      'Full-stack developer from Pakistan. React, Next.js and MERN apps with real-time features, AI assistants and fallbacks built in.',
-    url: 'https://aitezazdev.vercel.app',
-    siteName: 'Aitezaz Sikandar Portfolio',
+    title: `${site.name} | Full Stack & Flutter Developer`,
+    description: site.tagline,
+    url: site.url,
+    siteName: `${site.name} Portfolio`,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Aitezaz Sikandar | Full Stack Developer',
+        alt: `${site.name} | Full Stack & Flutter Developer`,
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aitezaz Sikandar | Full Stack Developer',
-    description:
-      'Full-stack developer from Pakistan. React, Next.js and MERN apps with real-time features, AI assistants and fallbacks built in.',
+    title: `${site.name} | Full Stack & Flutter Developer`,
+    description: site.tagline,
     images: ['/og-image.png'],
   },
   robots: {
@@ -56,4 +58,3 @@ export const siteMetadata: Metadata = {
     follow: true,
   },
 };
-

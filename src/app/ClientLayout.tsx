@@ -22,7 +22,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     console.log(
-      '%c aitezaz.dev %c built by Aitezaz Sikandar - https://aitezazdev.vercel.app ',
+      '%c zainsaeed.dev %c portfolio for Zain Saeed ',
       'background: #11100E; color: #F3EEE5; padding: 4px 8px; border-radius: 4px 0 0 4px; font-family: monospace; font-weight: bold;',
       'background: #FF4D2E; color: #11100E; padding: 4px 8px; border-radius: 0 4px 4px 0; font-family: monospace; font-weight: bold; border: 1px solid #FF4D2E;'
     );

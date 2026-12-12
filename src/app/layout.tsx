@@ -2,7 +2,15 @@
 
 
 import type { Viewport } from 'next';
+import { Noto_Nastaliq_Urdu } from 'next/font/google';
 import './globals.css';
+
+const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-nastaliq-urdu',
+  display: 'swap',
+});
 import ClientLayout from './ClientLayout';
 import { siteMetadata } from '@/lib/metadata';
 import { Analytics } from '@vercel/analytics/react';
@@ -28,7 +36,7 @@ const personJsonLd = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={notoNastaliqUrdu.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html:
               "(function(d){d.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var a=+localStorage.getItem('preloader-seen-at')||0;if(!r&&!(a&&Date.now()-a<43200000))d.classList.add('pl')}catch(e){}})(document.documentElement)", }} />

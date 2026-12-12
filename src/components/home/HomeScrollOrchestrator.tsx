@@ -16,23 +16,27 @@ export default function HomeScrollOrchestrator({
   children,
 }: HomeScrollOrchestratorProps) {
   const homeRef = useRef<HTMLDivElement>(null);
+  const homeAnimRef = useRef<HTMLDivElement>(null);
   const reuniteRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const home = homeRef.current;
+    const homeAnim = homeAnimRef.current;
     const reunite = reuniteRef.current;
-    if (!home || !reunite) return;
+    if (!home || !homeAnim || !reunite) return;
 
     const ctx = gsap.context(() => {
       gsap.set(reunite, {
         zIndex: 2,
       });
-      gsap.set(home, {
-        zIndex: 1,
+      gsap.set(home, { zIndex: 1 });
+      gsap.set(homeAnim, {
         y: 0,
         opacity: 1,
-        pointerEvents: 'auto',
+        scale: 1,
+        transformOrigin: '50% 50%',
       });
+      home.style.pointerEvents = 'auto';
 
       let covered: boolean | null = null;
       const setCovered = (next: boolean) => {
@@ -48,20 +52,23 @@ export default function HomeScrollOrchestrator({
           scrollTrigger: {
             trigger: reunite,
             start: 'top bottom',
-            end: 'top 10%',
-            scrub: 1.2,
+            end: 'top top',
+            scrub: 1.8,
+            invalidateOnRefresh: true,
             onUpdate: updatePointerEvents,
             onLeave: () => setCovered(true),
             onEnterBack: () => setCovered(false),
             onRefresh: updatePointerEvents,
           },
         })
-        .to(home, {
+        .to(homeAnim, {
           opacity: 0,
-          y: 50,
-          scale: 0.95,
-          ease: 'power2.out',
+          y: 48,
+          scale: 0.96,
+          ease: 'none',
         });
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     });
 
     return () => ctx.revert();
@@ -87,10 +94,12 @@ export default function HomeScrollOrchestrator({
   return (
     <div className="relative">
       <div ref={homeRef} className="sticky top-0 left-0 w-full min-h-[100dvh] md:h-screen">
-        {banner}
+        <div ref={homeAnimRef} className="w-full min-h-[100dvh] md:min-h-screen">
+          {banner}
+        </div>
       </div>
       <div id="about-section-wrapper" className="relative bg-surface-base">
-        <div ref={reuniteRef} className="relative z-10 bg-ink min-h-screen overflow-hidden">
+        <div ref={reuniteRef} className="relative z-10 bg-ink min-h-screen">
           {about}
         </div>
       </div>

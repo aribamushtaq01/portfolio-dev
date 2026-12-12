@@ -37,9 +37,11 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      lerp: 0.085,
+      duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      wheelMultiplier: 0.9,
     });
 
     lenisRef.current = lenis;
@@ -47,6 +49,28 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     aliveRef.current = true;
 
     lenis.on('scroll', ScrollTrigger.update);
+
+    ScrollTrigger.scrollerProxy(document.documentElement, {
+      scrollTop(value) {
+        if (arguments.length && value !== undefined) {
+          lenis.scrollTo(value, { immediate: true });
+        }
+        return lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return {
+          top: 0,
+          left: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        };
+      },
+    });
+
+    ScrollTrigger.defaults({ scroller: document.documentElement });
+
+    const onRefresh = () => lenis.resize();
+    ScrollTrigger.addEventListener('refresh', onRefresh);
 
     function raf(time: number) {
       if (!aliveRef.current) return;
@@ -72,6 +96,8 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
 
     return () => {
       aliveRef.current = false;
+      ScrollTrigger.removeEventListener('refresh', onRefresh);
+      ScrollTrigger.scrollerProxy(document.documentElement, {});
       lenis.off('scroll', ScrollTrigger.update);
       gsap.ticker.remove(raf);
       delete window.__lenis;

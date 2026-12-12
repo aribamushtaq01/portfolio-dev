@@ -26,66 +26,74 @@ export interface StackCategory {
 export const STACK_SECTIONS: StackCategory[] = [
   {
     id: 'frontend',
-    title: 'Frontend',
+    title: 'Web frontend',
     technologies: [
       { name: 'JavaScript', category: 'frontend', icon: '/Services/js.png' },
       { name: 'TypeScript', category: 'frontend', icon: '/Services/typescript.svg' },
       { name: 'React', category: 'frontend', icon: '/Services/react.png' },
       { name: 'Next.js', category: 'frontend', icon: '/Services/next.webp' },
-      { name: 'Redux Toolkit', category: 'frontend', icon: '/Services/reduxtoolkit.svg' },
+      { name: 'HTML5 & CSS3', category: 'frontend', icon: '/Services/tailwind.png' },
       { name: 'Tailwind CSS', category: 'frontend', icon: '/Services/tailwind.png' },
       { name: 'Bootstrap', category: 'frontend', icon: '/Services/bootstrap.svg' },
-      { name: 'GSAP', category: 'frontend', icon: '/Services/gsap.png' },
     ],
   },
   {
-    id: 'backend',
-    title: 'Backend & real-time',
+    id: 'mobile',
+    title: 'Mobile',
     technologies: [
-      { name: 'Node.js', category: 'backend', icon: '/Services/node.png' },
-      { name: 'Express.js', category: 'backend', icon: '/Services/express.png' },
-      { name: 'Socket.io', category: 'backend', icon: '/Services/socketio.svg' },
+      { name: 'Flutter', category: 'tools', icon: '/Services/flutter.svg' },
+      { name: 'Dart', category: 'tools', icon: '/Services/flutter.svg' },
+      { name: 'BLoC', category: 'tools', icon: '/Services/redux.svg' },
+      { name: 'Provider', category: 'tools', icon: '/Services/reduxtoolkit.svg' },
       { name: 'Firebase', category: 'backend', icon: '/Services/firebase.svg' },
     ],
   },
   {
+    id: 'backend',
+    title: 'Backend & APIs',
+    technologies: [
+      { name: 'Node.js', category: 'backend', icon: '/Services/node.png' },
+      { name: 'Express.js', category: 'backend', icon: '/Services/express.png' },
+      { name: 'REST APIs', category: 'backend', icon: '/Services/postman-icon.svg' },
+      { name: 'Python', category: 'backend', icon: '/Services/node.png' },
+    ],
+  },
+  {
     id: 'database',
-    title: 'Database & ORM',
+    title: 'Databases',
     technologies: [
       { name: 'MongoDB', category: 'database', icon: '/Services/mongodb.svg' },
       { name: 'Mongoose', category: 'database', icon: '/Services/mongoose.svg' },
-      { name: 'MySQL', category: 'database', icon: '/Services/mysql.svg' },
+      { name: 'Supabase', category: 'database', icon: '/Services/firebase.svg' },
+      { name: 'Firebase', category: 'database', icon: '/Services/firebase.svg' },
     ],
   },
   {
     id: 'devops',
-    title: 'DevOps & cloud',
+    title: 'Deployment & servers',
     technologies: [
+      { name: 'Git & GitHub', category: 'devops', icon: '/Services/git.png' },
+      { name: 'Linux VMs', category: 'devops', icon: '/Services/linux.svg' },
       { name: 'Docker', category: 'devops', icon: '/Services/docker.svg' },
-      { name: 'GitHub Actions', category: 'devops', icon: '/Services/githubactions.svg' },
-      { name: 'AWS', category: 'devops', icon: '/Services/aws.webp' },
       { name: 'Nginx', category: 'devops', icon: '/Services/nginx.svg' },
-      { name: 'Linux', category: 'devops', icon: '/Services/linux.svg' },
+      { name: 'GitHub Actions', category: 'devops', icon: '/Services/githubactions.svg' },
     ],
   },
   {
     id: 'tools',
-    title: 'AI, testing & tools',
+    title: 'Design & tooling',
     technologies: [
-      { name: 'Gemini AI', category: 'tools', icon: '/Services/geminiai.svg' },
-      { name: 'Jest', category: 'tools', icon: '/Services/jest.svg' },
-      { name: 'Zod', category: 'tools', icon: '/Services/zod.svg' },
-      { name: 'Stripe', category: 'tools', icon: '/Services/stripe.svg' },
-      { name: 'Cloudinary', category: 'tools', icon: '/Services/cloudinary.svg' },
-      { name: 'Git', category: 'tools', icon: '/Services/git.png' },
-      { name: 'Postman', category: 'tools', icon: '/Services/postman-icon.svg' },
       { name: 'Figma', category: 'tools', icon: '/Services/figma.png' },
+      { name: 'Postman', category: 'tools', icon: '/Services/postman-icon.svg' },
+      { name: 'GSAP', category: 'tools', icon: '/Services/gsap.png' },
+      { name: 'Git', category: 'tools', icon: '/Services/git.png' },
     ],
   },
 ];
 
 const BENTO_SPAN: Record<string, string> = {
   frontend: 'md:col-span-12 lg:col-span-7',
+  mobile: 'md:col-span-6 lg:col-span-5',
   backend: 'md:col-span-6 lg:col-span-5',
   database: 'md:col-span-6 lg:col-span-5',
   devops: 'md:col-span-12 lg:col-span-7',
@@ -106,15 +114,16 @@ const TechStack = () => {
     { t: 'for' },
   ];
   const descriptionText =
-    "These are the tools I use most often.";
+    'Stack I reach for on Balitech products, Rapidevsol apps, and personal builds - from Flutter to Next.js and production VMs.';
 
   const filterOptions = [
     { id: 'all', label: 'All Categories' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'backend', label: 'Backend & Real-Time' },
-    { id: 'database', label: 'Database & ORM' },
-    { id: 'devops', label: 'DevOps & Cloud' },
-    { id: 'tools', label: 'AI, Testing & Tools' },
+    { id: 'frontend', label: 'Web Frontend' },
+    { id: 'mobile', label: 'Mobile' },
+    { id: 'backend', label: 'Backend & APIs' },
+    { id: 'database', label: 'Databases' },
+    { id: 'devops', label: 'Deployment' },
+    { id: 'tools', label: 'Design & Tooling' },
   ];
 
   const visibleSections =
@@ -210,7 +219,7 @@ const TechStack = () => {
       id="tech-stack"
       className="bg-ink text-light pt-12 pb-16 md:pt-32 md:pb-20 rounded-b-4xl overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
+      <div className="site-section">
         <div className="mb-10 md:mb-14">
           <AnimatedHeading
             words={headingWords}

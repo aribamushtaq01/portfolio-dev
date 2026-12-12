@@ -1,0 +1,38 @@
+/* Framer History Timeline — match portfolio ink theme; site heading lives in sticky aside */
+
+.history-framer-root {
+  --token-a6dcbd16-5c06-45f3-93b5-cef318f006b5: #11100e;
+  --token-7a863ce9-d1d2-44d2-b63b-9a864f3541ea: #ff4d2e;
+  --token-50254955-e2fd-420c-bb63-f9bc38e76c4a: #ff4d2e;
+  --token-e783f1a2-d4ab-4523-958d-754a7474ccfc: rgba(243, 238, 229, 0.28);
+  --token-54362d0b-feb8-4647-9d29-6663c3c12898: rgba(255, 255, 255, 0.12);
+  --token-aa9fe1bf-0fef-4668-98ec-63aef2c7c882: #a8a39a;
+  background: transparent !important;
+}
+
+.history-framer-root .framer-1lhvl99 {
+  width: 100% !important;
+  max-width: none;
+  background: transparent !important;
+  gap: 0 !important;
+}
+
+/* Left intro column is handled by .history-timeline-aside — cards only scroll here */
+.history-framer-root .framer-1l4p8a9 {
+  display: none !important;
+}
+
+.history-framer-root .framer-79nfqy {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+}
+
+.history-timeline-aside {
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .history-timeline-aside {
+    max-width: 22rem;
+  }
+}

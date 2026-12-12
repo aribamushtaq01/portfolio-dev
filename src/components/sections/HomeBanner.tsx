@@ -233,21 +233,6 @@ const HomeBanner = () => {
     };
   }, [reduced]);
 
-  useGSAP(
-    () => {
-      if (reduced || !sectionRef.current || !innerContentRef.current) return;
-      const trigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        animation: gsap.to(innerContentRef.current, { y: '-15vh', ease: 'none' }),
-      });
-      return () => trigger.kill();
-    },
-    { scope: sectionRef, dependencies: [reduced] },
-  );
-
   const handleScroll = (id: string) => {
     const section = document.getElementById(id);
     if (!section) return;
@@ -289,13 +274,16 @@ const HomeBanner = () => {
                 data-hero-line
                 className="block font-display font-semibold text-hero tracking-[-0.055em]"
               >
-                Aitezaz
+                {site.firstName}
               </span>
               <span
                 data-hero-line
-                className="serif-accent block text-hero-sm leading-[0.85] md:ml-[14vw]"
+                className="serif-accent block w-full text-hero-sm leading-[0.85]"
               >
-                <ReactiveSerif text="Sikandar" />
+                <span className="inline-flex w-full items-baseline justify-center gap-x-2 sm:gap-x-3 md:gap-x-4">
+                  <ReactiveSerif text={site.lastName} />
+                  <ReactiveSerif text={site.heroSubname} />
+                </span>
               </span>
             </span>
           </h1>
@@ -311,7 +299,7 @@ const HomeBanner = () => {
               ref={paragraphRef}
               className="hero-hide text-balance text-ink [text-shadow:0_0_16px_rgba(243,238,229,0.95)] font-sans sm:text-xl md:text-2xl leading-snug mb-8 md:mb-10 text-center mx-auto"
             >
-              Full-stack engineer building fast, scalable, and reliable web applications.
+              {site.tagline}
             </p>
 
             <div ref={tickerRef} className="hero-hide w-full flex justify-center">
@@ -333,7 +321,7 @@ const HomeBanner = () => {
               />
               <AnimatedButton
                 as="a"
-                href="/01_aitezaz_resume.pdf"
+                href="/Zain_Saeed_Mughal_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 topText="RESUME"

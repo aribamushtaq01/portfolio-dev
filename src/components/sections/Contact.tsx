@@ -170,7 +170,7 @@ const Contact = () => {
 
   return (
     <section ref={sectionRef} id="contact" className="bg-ink text-light pt-12 pb-16 md:pt-14 md:pb-24 relative overflow-hidden">
-      <div ref={containerRef} className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 w-full">
+      <div ref={containerRef} className="site-section">
         <div
           ref={cardRef}
           className="rounded-3xl bg-surface text-light p-5 min-[400px]:p-7 sm:p-12 md:p-16 lg:p-20 border border-elevated-dark"
@@ -181,7 +181,7 @@ const Contact = () => {
           />
           <div className="max-w-2xl mb-12">
             <ScrollWordReveal
-              text="Have a product idea, a freelance project, or an open engineering role? Send over the details and I will get back to you soon."
+              text="Have a web or mobile product to build, a freelance brief, or an open role? Share the details - I typically reply within a day or two."
               offset={['start 0.95', 'end 0.7']}
               className="text-base sm:text-lg text-gray-soft font-sans leading-relaxed"
             />

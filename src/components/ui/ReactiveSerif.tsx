@@ -123,18 +123,22 @@ export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650 }
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {chars.map((c, i) => (
-          <span
-            key={i}
-            ref={(el) => {
-              els.current[i] = el;
-            }}
-            className="inline-block"
-            style={{ fontVariationSettings: `'opsz' ${OPSZ}, 'wght' ${minWeight}, 'SOFT' 100, 'WONK' 0` }}
-          >
-            {c}
-          </span>
-        ))}
+        {chars.map((c, i) =>
+          c === ' ' ? (
+            <span key={i} aria-hidden="true" className="inline-block w-[0.35em] sm:w-[0.4em]" />
+          ) : (
+            <span
+              key={i}
+              ref={(el) => {
+                els.current[i] = el;
+              }}
+              className="inline-block"
+              style={{ fontVariationSettings: `'opsz' ${OPSZ}, 'wght' ${minWeight}, 'SOFT' 100, 'WONK' 0` }}
+            >
+              {c}
+            </span>
+          ),
+        )}
       </span>
     </>
   );

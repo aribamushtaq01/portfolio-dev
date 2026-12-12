@@ -12,7 +12,8 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: var(--font-fraunces), Georgia, serif;
 
-  --text-hero: clamp(4.5rem, 22vw, 12rem);
+  --text-hero: clamp(5.25rem, 28vw, 14rem);
+  --text-hero-sub: clamp(1.65rem, 5.2vw, 3.35rem);
   --text-hero-sm: clamp(3.75rem, 19vw, 9.5rem);
   --text-section-xl: clamp(2.75rem, 8.5vw, 7.5rem);
   --text-section: clamp(2.25rem, 6.5vw, 5.5rem);
@@ -52,6 +53,33 @@
   --color-footer-border: #D8CFBF;
   --ease-in-expo: cubic-bezier(0.1, 0, 0.3, 1);
   --ease-custom: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Shared content width for all main sections (hero uses its own layout) */
+.site-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .site-section {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-section {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-section {
+    padding-inline: 4rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -260,9 +288,38 @@ html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; b
   font-display: swap;
   unicode-range: U+0020, U+0600-06FF, U+200C-200F;
 }
+@keyframes history-end-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+    box-shadow: 0 0 0 0 rgba(255, 77, 46, 0);
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 0 6px rgba(255, 77, 46, 0.12);
+  }
+}
+
+.history-timeline-end-dot {
+  animation: history-end-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-timeline-end-dot {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
 .nastaliq {
-  font-family: 'Nastaliq Name', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+  font-family: var(--font-nastaliq-urdu), 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
   font-weight: 500;
-  line-height: 2.1;
-  padding-block: 0.15em;
+  line-height: 1.9;
+  letter-spacing: 0;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  padding-block: 0.12em 0.22em;
+  unicode-bidi: isolate;
 }

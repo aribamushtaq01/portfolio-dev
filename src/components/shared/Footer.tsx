@@ -60,15 +60,19 @@ const Footer = () => {
   };
 
   return (
-    <footer ref={footerRef} className="relative z-30 bg-ink border-t border-border-subtle px-6 sm:px-8 md:px-12 py-12 md:py-16">
-      <div className="max-w-7xl mx-auto">
+    <footer ref={footerRef} className="relative z-30 bg-ink border-t border-border-subtle py-12 md:py-16">
+      <div className="site-section">
         <p aria-hidden="true" className="mb-6 md:mb-8 select-none font-display font-semibold tracking-[-0.06em] leading-[0.95] whitespace-nowrap text-[clamp(1.5rem,11.4vw,11.5rem)] text-light/90">
-          Aitezaz <span className="serif-accent text-accent">Sikandar</span>
+          {site.firstName} <span className="serif-accent text-accent">{site.lastName}</span>
         </p>
         <div className="mb-12 md:mb-16 -mt-4 md:-mt-8 flex items-center gap-5 md:gap-8">
           <span aria-hidden="true" className="h-px flex-1 bg-border-subtle translate-y-3 md:translate-y-5" />
-          <p lang="ur" dir="rtl" className="nastaliq text-accent text-[clamp(2rem,5.5vw,4.5rem)] select-none">
-            اعتزاز سکندر
+          <p
+            lang="ur"
+            dir="rtl"
+            className="nastaliq text-accent text-[clamp(2.25rem,5.5vw,4.75rem)] select-none shrink-0 tracking-normal leading-none translate-y-2 md:translate-y-4"
+          >
+            {site.urduName}
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-10 md:mb-12">

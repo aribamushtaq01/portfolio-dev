@@ -475,9 +475,9 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
   const wordmark = (
     <div aria-hidden="true" className="ld-text absolute inset-0 flex flex-col items-center justify-center gap-6 pointer-events-none opacity-0">
       <p className="flex items-baseline gap-[0.45em] text-3xl sm:text-5xl text-cream/90 leading-none">
-        <span className="font-sans font-semibold tracking-tight">Aitezaz</span>
+        <span className="font-sans font-semibold tracking-tight">Zain</span>
         <span className="italic font-normal" style={{ fontFamily: 'var(--font-fraunces), serif' }}>
-          Sikandar
+          Saeed
         </span>
       </p>
       <div className="h-px w-36 sm:w-56 bg-cream/15 overflow-hidden">
